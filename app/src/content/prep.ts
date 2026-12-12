@@ -156,7 +156,6 @@ export const PREPS: Prep[] = [
         title: '💬 What you say',
         lines: [
           { jp: '{初|はじ}めて です。', en: 'It’s my first time.' },
-          { jp: '{二十六|にじゅうろく} で お{願|ねが}い します。', en: 'Size 26, please.' },
           { jp: '{登|のぼ}って も いい です か？', en: 'Is it OK if I climb?' },
           { jp: 'どうぞ。', en: 'Go ahead.' },
           { jp: 'この {課題|かだい}、{何級|なんきゅう} です か？', en: 'What grade is this problem?' },
