@@ -90,14 +90,12 @@ export const PREPS: Prep[] = [
     sections: [
       {
         title: '👂 Front desk: what you’ll hear',
-        note: 'Most gyms have a first-visit flow: a form, a short safety video or talk, then shoes.',
+        note: 'Most gyms have a first-visit flow: a form, then a short safety video or talk.',
         lines: [
           { jp: '{初|はじ}めて です か？', en: 'Is this your first time?', note: 'Say: hai, hajimete desu.' },
           { jp: '{身分証|みぶんしょう} は お{持|も}ち です か？', en: 'Do you have ID?', note: 'Show your passport or residence card.' },
           { jp: 'こちら の {同意書|どういしょ} に ご{記入|きにゅう} ください。', en: 'Please fill out this waiver.' },
           { jp: '{講習|こうしゅう} の ビデオ を {見|み}て ください。', en: 'Please watch the safety video.' },
-          { jp: 'シューズ は レンタル します か？', en: 'Will you rent shoes?' },
-          { jp: '{靴|くつ} の サイズ は？', en: 'What’s your shoe size?', note: 'In cm. Say: nijuu-roku desu (26).' },
           { jp: 'チョーク も {必要|ひつよう} です か？', en: 'Do you need chalk too?' },
           { jp: '{一日|いちにち} {利用|りよう} で よろしい です か？', en: 'A day pass, is that right?', note: 'Some gyms charge by time: jikansei.' },
           { jp: '{荷物|にもつ} は ロッカー に {入|い}れて ください。', en: 'Please put your things in a locker.' },
@@ -158,7 +156,6 @@ export const PREPS: Prep[] = [
         title: '💬 What you say',
         lines: [
           { jp: '{初|はじ}めて です。', en: 'It’s my first time.' },
-          { jp: 'シューズ を {借|か}りたい です。', en: 'I’d like to rent shoes.' },
           { jp: '{二十六|にじゅうろく} で お{願|ねが}い します。', en: 'Size 26, please.' },
           { jp: '{登|のぼ}って も いい です か？', en: 'Is it OK if I climb?' },
           { jp: 'どうぞ。', en: 'Go ahead.' },
