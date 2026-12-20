@@ -21,10 +21,11 @@ export function start(root: HTMLElement) {
     else home(root)
   }
   addEventListener('hashchange', route)
-  root.addEventListener('click', (e) => {
+  const rerouteWhenHashUnchanged = (e: MouseEvent) => {
     const link = (e.target as HTMLElement).closest('a')
     if (link?.hash === location.hash) route()
-  })
+  }
+  root.addEventListener('click', rerouteWhenHashUnchanged)
   route()
 }
 

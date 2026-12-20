@@ -26,7 +26,11 @@ export function save(s: Saved) {
   try {
     localStorage.setItem(KEY, JSON.stringify(s))
   } catch {
+    return
   }
 }
 
-export const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000)
+const MS_PER_MINUTE = 60_000
+const MS_PER_DAY = 86_400_000
+const localDaysSinceEpoch = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * MS_PER_MINUTE) / MS_PER_DAY)
+export const today = localDaysSinceEpoch

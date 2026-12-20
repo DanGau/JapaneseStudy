@@ -16,6 +16,8 @@ A session is at most 12 cards. New ones are at most 4 words and 1 phrase. Phrase
 
 **Word choice:** every word must be one an adult actually uses in Japan, out and about: on trains, in restaurants and in shops. Use the polite adult form (お手洗い, not トイレ). No textbook filler (tree, bird, apple) and no childish words. Before adding a word, check real usage with a web search.
 
+**Word order:** new words arrive in the order of `WORDS`, roughly by usefulness. `SHOP` pairs what you say with what staff say back.
+
 - **Random order**, with new cards always getting their slots and due ones filling the rest.
 - **Loop until all are got.** One button, **Got it**. A word you don't tap goes to the back of the line; the session ends when every word is got.
 - **SM-2 scheduling** (the SuperMemo/Anki method) grades each word by your first answer that session: intervals of 1 day, 3 days, then growing by the word's ease factor. A miss resets the word to tomorrow.
@@ -32,14 +34,3 @@ Japanese text uses furigana markup: `{漢字|かんじ}` for readings, `[[...]]`
 ## Prep
 
 Cheat sheets for a specific place the learner is about to visit (`app/src/content/prep.ts`). They hold the real menu or situation translated into English, a recommended order, and the exact phrases, each one tap-to-hear. Every sheet also has a **What you’ll hear** section: what staff are likely to say back. Build them from the place's real menu, not guesses.
-
-## Implementation notes
-
-- New words are introduced in the order of `WORDS`, roughly by usefulness. `SHOP` pairs what you say with what staff say back.
-- Days are integers: local days since the epoch. The streak is zero once a whole day passes without study.
-- Speech gets kana, not kanji, so the device voice reads words correctly.
-- Memory hooks are trusted content with `<i>` around the sound-alike, so they are not HTML-escaped.
-- A word removed from the content stays in the save but isn't shown.
-- If storage is blocked (private mode), progress lasts for that visit only.
-- A link to the current hash fires no `hashchange`, so `app.ts` reroutes on click to let a session or results screen leave.
-- Vite's `base` is relative because GitHub Pages serves the app from `/JapaneseStudy/`.

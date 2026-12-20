@@ -1,6 +1,5 @@
 import { grade as gradeWords, hardIn, type Session, type WordCard } from './vocab'
 
-
 export type Progress = { xp: number; streak: number; lastDay: number; words: Record<string, WordCard>; hard: string[] }
 
 export const XP_WORD = 2

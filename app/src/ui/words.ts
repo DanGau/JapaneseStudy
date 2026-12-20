@@ -10,12 +10,12 @@ import { parseSaved, today, type Saved } from './store'
 const LIMITS = { size: 12, words: 4, phrases: 1 }
 const REVEAL_MS = 3000
 const ADVANCE_MS = 4500
-const REVERSE_AFTER = 2
+const REVERSE_AFTER_REPS = 2
 const ALL = [...WORDS, ...PHRASES]
 const BY_ID = new Map(ALL.map((w) => [w.id, w]))
 const IDS = ALL.map((w) => w.id)
 const isPhrase = (id: string) => !!BY_ID.get(id)!.phrase
-const hardIds = (s: Saved) => s.progress.hard.filter((id) => BY_ID.has(id))
+const hardIdsStillInContent = (s: Saved) => s.progress.hard.filter((id) => BY_ID.has(id))
 
 type Store = { get: () => Saved; set: (s: Saved) => void }
 
@@ -29,7 +29,7 @@ export function deck(root: HTMLElement, store: Store) {
   const preview = startSession(IDS, cards, day, LIMITS, isPhrase, 0).queue
   const fresh = preview.filter((id) => !cards[id]).length
   const reviews = preview.length - fresh
-  const hard = hardIds(saved)
+  const hard = hardIdsStillInContent(saved)
   const screen = el(`<div class="screen deck">
     <header class="bar"><a class="close" href="#/">✕</a></header>
     <p class="kicker">Vocabulary</p>
@@ -103,13 +103,13 @@ function play(root: HTMLElement, store: Store, start: Session) {
     screen.querySelector<HTMLElement>('.meter div')!.style.width = `${(got / total) * 100}%`
     screen.querySelector<HTMLElement>('.count')!.textContent = `${got}/${total}`
     card.style.background = `radial-gradient(circle at 50% 35%, ${b}, ${a})`
-    const reversed = w.phrase === 'hear' || ((store.get().progress.words[w.id]?.reps ?? 0) >= REVERSE_AFTER && (hash(w.id) + today()) % 2 === 1)
+    const reversed = w.phrase === 'hear' || ((store.get().progress.words[w.id]?.reps ?? 0) >= REVERSE_AFTER_REPS && (hash(w.id) + today()) % 2 === 1)
     const cue = `<p class="cue">🗣 Say it out loud</p><div class="timer"><div style="animation-duration:${REVEAL_MS}ms"></div></div>`
     card.innerHTML = `<div class="sparkles">${'<i></i>'.repeat(8)}</div>` + (reversed
       ? `<div class="emoji veiled">${w.emoji}</div><div class="prompt-jp">${wordHtml(w)}</div><p class="prompt-en small">${w.phrase === 'hear' ? 'What did they say?' : '…is what in English?'}</p>${cue}
-         <div class="reveal-word hidden"><p class="word-ro">${esc(w.en)}</p>${hookHtml(w)}</div>`
+         <div class="reveal-word hidden"><p class="word-ro">${esc(w.en)}</p>${trustedHookHtml(w)}</div>`
       : `<div class="emoji">${w.emoji}</div><p class="prompt-en">${w.phrase ? `How do you say: “${esc(w.en)}”` : `${esc(w.en)} is…`}</p>${cue}
-         <div class="reveal-word hidden">${wordHtml(w)}${hookHtml(w)}</div>`)
+         <div class="reveal-word hidden">${wordHtml(w)}${trustedHookHtml(w)}</div>`)
     card.classList.toggle('looped', w.id in session.first)
     card.classList.toggle('reversed', reversed)
     if (reversed) speak(w.jp, rate(w))
@@ -165,7 +165,7 @@ function play(root: HTMLElement, store: Store, start: Session) {
 }
 
 export function hardWords(root: HTMLElement, store: Store) {
-  const ids = hardIds(store.get())
+  const ids = hardIdsStillInContent(store.get())
   const screen = el(`<div class="screen deck">
     <header class="bar"><a class="close" href="#/words">✕</a></header>
     <p class="kicker">Vocabulary</p>
@@ -179,7 +179,7 @@ export function hardWords(root: HTMLElement, store: Store) {
 }
 
 function sentence(root: HTMLElement, store: Store, i: number) {
-  const ids = hardIds(store.get())
+  const ids = hardIdsStillInContent(store.get())
   if (!ids.length) return hardWords(root, store)
   const w = BY_ID.get(ids[i % ids.length])!
   const [jpLine, en] = SENTENCES[w.id] ?? [`[[${w.jp}]]`, w.en]
@@ -190,7 +190,7 @@ function sentence(root: HTMLElement, store: Store, i: number) {
       <div class="emoji">${w.emoji}</div>
       <p class="prompt-en">“${esc(en)}”</p>
       <p class="cue">🗣 Try saying it in Japanese</p><div class="timer"><div style="animation-duration:${REVEAL_MS}ms"></div></div>
-      <div class="reveal-word hidden"><div class="sentence">${say(jpLine)}</div><p class="small">${esc(w.en)} = <b>${ro(w.jp)}</b></p>${hookHtml(w)}</div>
+      <div class="reveal-word hidden"><div class="sentence">${say(jpLine)}</div><p class="small">${esc(w.en)} = <b>${ro(w.jp)}</b></p>${trustedHookHtml(w)}</div>
     </div>
     <div class="row"><button class="secondary again">🔊 Again</button><button class="secondary next">Next ▶</button></div>
     <button class="primary knew">✓ I know it now</button>
@@ -216,5 +216,5 @@ function sentence(root: HTMLElement, store: Store, i: number) {
 
 const rate = (w: Vocab) => (w.phrase ? 1.1 : 0.8)
 const wordHtml = (w: Vocab) => `<p class="word-ro">${ro(w.jp)}</p><p class="word-jp">${jp(w.jp)}</p>`
-const hookHtml = (w: Vocab) => `<p class="hook">💡 ${w.hook}</p>`
+const trustedHookHtml = (w: Vocab) => `<p class="hook">💡 ${w.hook}</p>`
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)
