@@ -7,18 +7,14 @@ import { el, esc, jp, ro, say } from './html'
 import { speak } from './speak'
 import { parseSaved, today, type Saved } from './store'
 
-/** A session is at most `size` cards; new ones are at most `words` words and `phrases` phrases. */
 const LIMITS = { size: 12, words: 4, phrases: 1 }
-/** Autoplay timing: the picture and English, a pause to recall and say it aloud, “densha”, then the next card if the learner doesn't tap Got it. */
 const REVEAL_MS = 3000
 const ADVANCE_MS = 4500
-/** Words answered right this many times in a row sometimes play reversed (Japanese first). */
 const REVERSE_AFTER = 2
 const ALL = [...WORDS, ...PHRASES]
 const BY_ID = new Map(ALL.map((w) => [w.id, w]))
 const IDS = ALL.map((w) => w.id)
 const isPhrase = (id: string) => !!BY_ID.get(id)!.phrase
-/** Saved hard words that still exist; a word removed from the content stays in the save but isn't shown. */
 const hardIds = (s: Saved) => s.progress.hard.filter((id) => BY_ID.has(id))
 
 type Store = { get: () => Saved; set: (s: Saved) => void }
@@ -168,7 +164,6 @@ function play(root: HTMLElement, store: Store, start: Session) {
   show()
 }
 
-/** Hard words: each one taught in a sentence. Try to say it in Japanese, then hear it. */
 export function hardWords(root: HTMLElement, store: Store) {
   const ids = hardIds(store.get())
   const screen = el(`<div class="screen deck">
@@ -219,9 +214,7 @@ function sentence(root: HTMLElement, store: Store, i: number) {
   root.replaceChildren(screen)
 }
 
-/** Single words play slowly; phrases play at the speed staff actually talk. */
 const rate = (w: Vocab) => (w.phrase ? 1.1 : 0.8)
 const wordHtml = (w: Vocab) => `<p class="word-ro">${ro(w.jp)}</p><p class="word-jp">${jp(w.jp)}</p>`
-// Hooks are trusted content with <i> markup, so they are not escaped.
 const hookHtml = (w: Vocab) => `<p class="hook">💡 ${w.hook}</p>`
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)

@@ -32,3 +32,14 @@ Japanese text uses furigana markup: `{漢字|かんじ}` for readings, `[[...]]`
 ## Prep
 
 Cheat sheets for a specific place the learner is about to visit (`app/src/content/prep.ts`). They hold the real menu or situation translated into English, a recommended order, and the exact phrases, each one tap-to-hear. Every sheet also has a **What you’ll hear** section: what staff are likely to say back. Build them from the place's real menu, not guesses.
+
+## Implementation notes
+
+- New words are introduced in the order of `WORDS`, roughly by usefulness. `SHOP` pairs what you say with what staff say back.
+- Days are integers: local days since the epoch. The streak is zero once a whole day passes without study.
+- Speech gets kana, not kanji, so the device voice reads words correctly.
+- Memory hooks are trusted content with `<i>` around the sound-alike, so they are not HTML-escaped.
+- A word removed from the content stays in the save but isn't shown.
+- If storage is blocked (private mode), progress lasts for that visit only.
+- A link to the current hash fires no `hashchange`, so `app.ts` reroutes on click to let a session or results screen leave.
+- Vite's `base` is relative because GitHub Pages serves the app from `/JapaneseStudy/`.

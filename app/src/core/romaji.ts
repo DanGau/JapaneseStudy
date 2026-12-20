@@ -1,6 +1,5 @@
 import { parse } from './furigana'
 
-// Hepburn romaji from furigana markup. Spaces in the markup separate words.
 export type Piece = { text: string; mark: boolean }
 
 const BASE: Record<string, string> = {
@@ -22,7 +21,6 @@ const WORD_END = /^[ 。、！？…]?$/
 
 const hiragana = (c: string) => (c >= 'ァ' && c <= 'ヶ' ? String.fromCharCode(c.charCodeAt(0) - 0x60) : c)
 
-/** True if every character of the markup's reading has a romaji spelling. */
 export const romanizable = (markup: string) =>
   [...parse(markup).map((s) => s.reading ?? s.text).join('')].every((c) => hiragana(c) in BASE || c === 'っ' || c === 'ッ' || c === 'ー' || hiragana(c) in SMALL_Y)
 

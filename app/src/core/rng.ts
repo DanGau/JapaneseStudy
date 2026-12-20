@@ -1,4 +1,3 @@
-/** mulberry32: a seeded generator returning floats in [0, 1). */
 export function rng(seed: number): () => number {
   let a = seed >>> 0
   return () => {

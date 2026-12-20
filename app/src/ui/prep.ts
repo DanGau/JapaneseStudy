@@ -2,7 +2,6 @@ import { PREPS } from '../content/prep'
 import { el, esc, jp, say } from './html'
 import { speak } from './speak'
 
-/** Prep: cheat sheets for a place you are about to go. Tap a line to hear it. */
 export function prepList(root: HTMLElement) {
   root.replaceChildren(el(`<div class="screen deck">
     <header class="bar"><a class="close" href="#/">✕</a></header>

@@ -1,6 +1,5 @@
 import { kana } from '../core/furigana'
 
-/** Reads furigana markup aloud with the device's Japanese voice, if it has one. */
 export function speak(markup: string, rate = 0.9) {
   if (!('speechSynthesis' in window)) return
   speechSynthesis.cancel()

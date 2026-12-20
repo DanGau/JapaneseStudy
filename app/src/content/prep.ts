@@ -1,6 +1,5 @@
 import type { Prep } from '../core/types'
 
-/** Prep sheets: short-term cheat sheets for a specific place, newest first. */
 export const PREPS: Prep[] = [
   {
     id: 'coffee',

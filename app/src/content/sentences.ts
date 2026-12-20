@@ -1,4 +1,3 @@
-/** One natural example sentence per word, for the Hard words mode. [[...]] marks the word. */
 export const SENTENCES: Record<string, [jp: string, en: string]> = {
   latte: ['[[ラテ]] を {一|ひと}つ ください。', 'One latte, please.'],
   decaf: ['[[デカフェ]] の ラテ を ください。', 'A decaf latte, please.'],

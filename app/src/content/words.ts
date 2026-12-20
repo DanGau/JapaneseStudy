@@ -1,7 +1,6 @@
 import type { Theme, Vocab } from '../core/types'
 
 const w = (theme: Theme) => (id: string, emoji: string, en: string, jp: string): Vocab => ({ id, emoji, en, jp, theme, hook: HOOKS[id] })
-/** Keyword-method memory hooks: an English sound-alike tied to the meaning. <i> marks the sound-alike. */
 const HOOKS: Record<string, string> = {
   decaf: '“Decaf” said the Japanese way: de-ka-fe.',
   latte: '“Latte” said the Japanese way.',
@@ -182,7 +181,6 @@ const town = w('town')
 const time = w('time')
 const actions = w('actions')
 
-// Ordered roughly by usefulness: new words are introduced in this order.
 export const WORDS: Vocab[] = [
   food('coffee', '☕', 'Coffee', 'コーヒー'),
   food('decaf', '🌙', 'Decaf', 'デカフェ'),
@@ -355,7 +353,6 @@ export const WORDS: Vocab[] = [
   town('doctor', '🩺', 'Doctor', '{医者|いしゃ}'),
 ]
 
-/** Short phrases for shops and restaurants. `hear` ones are what staff say fast, so they play Japanese first at full speed. */
 const say = (theme: Theme) => (id: string, emoji: string, en: string, jp: string, hook: string): Vocab => ({ id, emoji, en, jp, theme, hook, phrase: 'say' })
 const hear = (theme: Theme) => (id: string, emoji: string, en: string, jp: string, hook: string): Vocab => ({ id, emoji, en, jp, theme, hook, phrase: 'hear' })
 const order = say('order')
@@ -365,7 +362,6 @@ const climbers = hear('climb')
 const talk = say('talk')
 const others = hear('talk')
 
-// Ordered so you learn what you say alongside what staff say back.
 const SHOP: Vocab[] = [
   order('one-please', '☝️', 'This one, please.', 'これ を {一|ひと}つ ください。', 'Point and say it. Hitotsu = one thing.'),
   staff('irasshaimase', '🙇', 'Welcome!', 'いらっしゃいませ。', 'Staff call it out as you walk in. No reply needed.'),
@@ -387,7 +383,6 @@ const SHOP: Vocab[] = [
   order('two-please', '✌️', 'Two of these, please.', 'これ を {二|ふた}つ ください。', 'Futatsu = two things. Mittsu = three.'),
 ]
 
-/** The bouldering gym: the front desk, and climbers on the mats. */
 const GYM: Vocab[] = [
   climbers('first-time-q', '🔰', 'Is this your first time here?', '{初|はじ}めて です か？', 'Answer: hai, hajimete desu.'),
   climbers('ganba', '📣', 'Go for it! (Allez!)', 'ガンバ！', 'Climbers shout it at someone on a hard move. Shout it for others too.'),
@@ -403,7 +398,6 @@ const GYM: Vocab[] = [
   climb('how-move', '🤔', 'How did you do that move?', 'あの ムーブ、どう やりました か？', 'Asking for beta. Muubu = move.'),
 ]
 
-/** Everyday phrases: getting around, small talk, and emergencies. */
 const DAILY: Vocab[] = [
   talk('excuse-me', '🙋', 'Excuse me.', 'すみません。', 'Excuse me, sorry, and thanks: the all-purpose word.'),
   others('where-from', '🌏', 'Where are you from?', 'どちら から {来|き}ました か？', 'Answer: your country, then kara kimashita.'),
@@ -455,7 +449,6 @@ const DAILY: Vocab[] = [
   talk('ambulance', '🚑', 'Please call an ambulance.', '{救急車|きゅうきゅうしゃ} を {呼|よ}んで ください。', 'The emergency number is 119.'),
 ]
 
-/** Shop, gym and everyday phrases take turns, so new phrases come from all three. */
 const LISTS = [SHOP, GYM, DAILY]
 export const PHRASES: Vocab[] = Array.from({ length: Math.max(...LISTS.map((l) => l.length)) }, (_, i) => LISTS.flatMap((l) => (l[i] ? [l[i]] : []))).flat()
 

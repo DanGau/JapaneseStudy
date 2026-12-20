@@ -1,4 +1,3 @@
-// Offline support: every file the app loads is cached. Online, the network wins so updates arrive; offline, the cache answers.
 const CACHE = 'kitsune-road'
 
 self.addEventListener('install', () => self.skipWaiting())
